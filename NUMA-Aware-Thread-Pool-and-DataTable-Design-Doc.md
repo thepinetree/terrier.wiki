@@ -79,7 +79,7 @@ We considered also wrapping another thread pool implementation (TBB). However, t
 
 To verify the correctness, we will test that we are correctly tracking NUMA information when possible on the current hardware. We will also use concurrency control methods to check that tasks are being executed in the correct order and on the correct cores.
 
-To measure the performance improvement that comes from our thread pool, we will write a benchmark that will compare scanning a large table sequentially to both scanning in parallel using std::thread as well as scanning in parallel across NUMA regions using our thread pool. We expect a NUMA aware scan to outperform a simple parallel scan which in turn is expected to outperform a simple sequential scan. 
+To measure the performance improvement that comes from our thread pool, we have written a benchmark that will compare scanning a large table sequentially to both scanning in parallel using std::thread as well as scanning in parallel across NUMA regions using our thread pool. We expect a NUMA aware scan to outperform a simple parallel scan which in turn is expected to outperform a simple sequential scan. 
 
 Trade-offs and Potential Problems: 
 
