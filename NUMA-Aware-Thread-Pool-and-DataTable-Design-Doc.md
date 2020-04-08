@@ -104,4 +104,4 @@ We would like to add swap space awareness to the `DataTable`. We believe it is p
 `ExecutionThreadPool`: thread pool type, implements `DedicatedThreadManager` interface  
 `TerrierThread`: custom thread type for terrier, implements `DedicatedThreadTask` interface  
 `numa_region_t`: identifier for a NUMA region, `UNSUPPORTED_NUMA_REGION` is a sentinel value for an unknown NUMA region or when running on hardware or OS that does not support NUMA  
-TerrierThread Status: a status that is associated with each terrier thread that could be used to track statistics around the thread pool. Such as frequency at which threads are idle or active. 
+`ThreadStatus`: a status that is associated with each TerrierThread that could be used to track statistics regarding the thread pool such as frequency at which threads are idle or active. 
