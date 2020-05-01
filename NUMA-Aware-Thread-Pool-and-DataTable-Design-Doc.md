@@ -79,7 +79,7 @@ As a `DedicatedThreadTask`, a `TerrierThread` can run a task, first preferring t
 The `DataTable` keeps track of what NUMA regions it spans and can yield iterators through said regions in a Snapshot Isolation compliant manner. The iterator functions supported by the `DataTable` are as follows:
 Iterator functions: `++`, `==`, `!=`, `->`, `*`,` begin(numa_region_t region)`, `end(numa_region_t region)` 
 
-* **Pool Context:**
+* **Pool Context:**  
 The tasks in the `ExecutionThreadPool` will be allocated a specific `PoolContext` on which to run the coroutine on. These `PoolContext`s are managed by the allocator for reuse, and define the executing workload to be run, and also the associated resumable behavior to begin running a different task on encountering an unproductive section of the workload.
 
 ## Design Rationale: 
@@ -102,7 +102,7 @@ To measure the performance improvement that comes from our thread pool, we have 
 
 The performance improvement arising from the ability to context switch running tasks is measured by a pair of benchmarks that scan a large table sequentially, as well, but with threads contending on the latches associated with blocks in the table. We expect that the benchmark where workloads are able to context switch with other running tasks will be able to outperform the benchmark where workloads must wait upon their latches.
 
-Trade-offs and Potential Problems: 
+## Trade-offs and Potential Problems: 
 
 Our design might create some potential trade-offs. If we implement the coroutine based thread pool, we might run into issues where the cost of frequent context switches might outweigh the performance benefits that we might see from NUMA awareness.
 
